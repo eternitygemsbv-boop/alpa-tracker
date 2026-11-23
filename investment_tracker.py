@@ -234,6 +234,12 @@ TRADES_SINCE_STATEMENT = [
     {"date": "12 Nov 26", "description": "GOOGL/AMZN/AVGO FCN coupon — Period 2", "cost_usd": +981.70},
     {"date": "12 Nov 26", "description": "UBER/SPOT/NFLX FCN coupon — Period 2", "cost_usd": +1_010.00},
     {"date": "12 Nov 26", "description": "AVGO accumulator KO delivery — 29 sh @ strike $276.4853 (SYACDC2629200235)", "cost_usd": -8_018.07},
+    {"date": "18 Nov 26", "description": "Industrials FCN (HON/SU/SIE) coupon — Period 5", "cost_usd": +1_014.17},
+    {"date": "18 Nov 26", "description": "Banks FCN (GS/JPM/MS) coupon — Period 5", "cost_usd": +1_791.60},
+    {"date": "18 Nov 26", "description": "AMZN/ORCL FCN coupon — Period 4", "cost_usd": +1_721.25},
+    {"date": "19 Nov 26", "description": "Asia ETF FCN coupon — Period 5", "cost_usd": +1_938.75},
+    {"date": "20 Nov 26", "description": "GOOGL Accu #4 delivery — 11 sh @ strike $267.0078 (SCTRSC26327JW5M4)", "cost_usd": -2_937.09},
+    {"date": "20 Nov 26", "description": "GLD accumulator delivery — 32 sh @ strike $355.1815 (SCTRSC26327F2V4F)", "cost_usd": -11_365.81},
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
@@ -455,6 +461,7 @@ FCN_POSITIONS = [
             {"date": "2026-08-19", "amount_usd": 1014.17, "note": "Period 2 — BOS transactions 19 Aug 2026"},
             {"date": "2026-09-18", "amount_usd": 1014.17, "note": "Period 3 — BOS export 25 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1014.17, "note": "Period 4 (DIARSC2628873394 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-18", "amount_usd": 1014.17, "note": "Period 5 — BOS export 23 Nov 2026"},
         ],
     },
 
@@ -482,6 +489,7 @@ FCN_POSITIONS = [
             {"date": "2026-08-19", "amount_usd": 1791.60, "note": "Period 2 — BOS transactions 19 Aug 2026"},
             {"date": "2026-09-18", "amount_usd": 1791.60, "note": "Period 3 — BOS export 19 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1791.60, "note": "Period 4 (DIARSC2628712186 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-18", "amount_usd": 1791.60, "note": "Period 5 — BOS export 23 Nov 2026"},
         ],
     },
 
@@ -508,6 +516,7 @@ FCN_POSITIONS = [
             {"date": "2026-08-19", "amount_usd": 1938.75, "note": "Period 2 — BOS transactions 19 Aug 2026"},
             {"date": "2026-09-21", "amount_usd": 1938.75, "note": "Period 3 — BOS export 25 Sep 2026"},
             {"date": "2026-10-21", "amount_usd": 1938.75, "note": "Period 4 (DIARSC2629290902 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-19", "amount_usd": 1938.75, "note": "Period 5 — BOS export 23 Nov 2026"},
         ],
     },
 
@@ -593,6 +602,7 @@ FCN_POSITIONS = [
             {"date": "2026-08-19", "amount_usd": 1721.25, "note": "Period 1 — BOS transactions 19 Aug 2026"},
             {"date": "2026-09-18", "amount_usd": 1721.25, "note": "Period 2 — BOS export 19 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1721.25, "note": "Period 3 (DIARSC2628790543 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-18", "amount_usd": 1721.25, "note": "Period 4 — BOS export 23 Nov 2026"},
         ],
     },
 
