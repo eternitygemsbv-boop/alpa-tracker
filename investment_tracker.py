@@ -104,6 +104,7 @@ CASH_BALANCE_DATE   = "1 Sep 2026"    # Re-baselined to BOS app USD current-acco
 SWISSQUOTE_DEPOSITS = [
     {"date": "21 Oct 26", "amount_usd": 130_000.00, "ref": "FT26294BG847"},
     {"date": "18 Nov 26", "amount_usd": 130_000.00, "ref": "SWIFT deposit (Swissquote statement 18 Nov)"},
+    {"date": "27 Nov 26", "amount_usd": 130_000.00, "ref": "FT263316M07H"},
 ]
 SWISSQUOTE_CASH_BASE = sum(t["amount_usd"] for t in SWISSQUOTE_DEPOSITS)
 # Cash movements since (purchases negative, income positive) — same convention as TRADES_SINCE_STATEMENT.
@@ -112,6 +113,7 @@ SWISSQUOTE_TRADES = [
     {"date": "13 Nov 26", "description": "Buy 90 NVDA @ $165.00 (+$48.53 comm) — ref 1213167796", "cost_usd": -14_898.53},
     {"date": "17 Nov 26", "description": "Buy CSI/CITIC Healthcare FCN (JNJ/LLY/TMO) @ par (+$257.50 costs) XS3536160487 — transferred to BOS custody", "cost_usd": -100_257.50},
     {"date": "18 Nov 26", "description": "Buy CSI/CITIC US Index FCN (DIA/QQQ/SPY) @ par XS3536146148 — transferred to BOS custody (settles ~25 Nov; exact commission pending next statement)", "cost_usd": -125_000.00},
+    {"date": "27 Nov 26", "description": "Buy 29 GLD @ $333.22 (+$40.75 comm) — ref 1222179100", "cost_usd": -9_704.13},
 ]
 # Equities / ETFs held in Swissquote (same shape as DIRECT_HOLDINGS; yfinance prices live).
 SWISSQUOTE_HOLDINGS = [
@@ -134,6 +136,16 @@ SWISSQUOTE_HOLDINGS = [
         "purchase_price": 165.5392,  # $14,898.53 total (incl $48.53 commission) / 90 sh
         "currency": "USD",
         "note": "Bought 13 Nov 2026 @ $165.00 + $48.53 commission (Swissquote ref 1213167796)",
+    },
+    {
+        "id": "sq_gld",
+        "name": "SPDR Gold Shares ETF",
+        "ticker": "GLD",
+        "isin": "US78463V1070",
+        "shares": 29,
+        "purchase_price": 334.6252,  # $9,704.13 total (incl $40.75 commission) / 29 sh
+        "currency": "USD",
+        "note": "Bought 27 Nov 2026 @ $333.22 + $40.75 commission (Swissquote ref 1222179100)",
     },
 ]
 
