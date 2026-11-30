@@ -253,6 +253,11 @@ TRADES_SINCE_STATEMENT = [
     {"date": "19 Nov 26", "description": "Asia ETF FCN coupon — Period 5", "cost_usd": +1_938.75},
     {"date": "20 Nov 26", "description": "GOOGL Accu #4 delivery — 11 sh @ strike $267.0078 (SCTRSC26327JW5M4)", "cost_usd": -2_937.09},
     {"date": "20 Nov 26", "description": "GLD accumulator delivery — 32 sh @ strike $355.1815 (SCTRSC26327F2V4F)", "cost_usd": -11_365.81},
+    {"date": "24 Nov 26", "description": "Corning (GLW) FCN coupon — Period 3", "cost_usd": +1_437.50},
+    {"date": "25 Nov 26", "description": "Financials FCN (Citi/BlackRock/Blackstone) coupon — Period 1", "cost_usd": +1_008.30},
+    {"date": "25 Nov 26", "description": "Palo Alto/CrowdStrike FCN coupon — Period 2", "cost_usd": +957.50},
+    {"date": "25 Nov 26", "description": "Eaton/Vertiv FCN coupon — Period 2", "cost_usd": +971.67},
+    {"date": "25 Nov 26", "description": "GS Europe Banks #2 FCN coupon — Period 2", "cost_usd": +920.83},
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
@@ -760,6 +765,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-09-23", "amount_usd": 1437.50, "note": "Period 1 — BOS export 25 Sep 2026"},
             {"date": "2026-10-22", "amount_usd": 1437.50, "note": "Period 2 (DIARSC2629209710 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-24", "amount_usd": 1437.50, "note": "Period 3 — BOS export 30 Nov 2026"},
         ],
     },
 
@@ -847,6 +853,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-10-26", "amount_usd": 971.67, "note": "Period 1 (DIARSC2629360382 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-25", "amount_usd": 971.67, "note": "Period 2 — BOS export 30 Nov 2026"},
         ],
     },
 
@@ -876,6 +883,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-10-26", "amount_usd": 957.50, "note": "Period 1 (DIARSC2629312947 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-25", "amount_usd": 957.50, "note": "Period 2 — BOS export 30 Nov 2026"},
         ],
     },
 
@@ -905,6 +913,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-10-27", "amount_usd": 920.83, "note": "Period 1 (DIARSC2629480499 — BOS export 28 Oct 2026)"},
+            {"date": "2026-11-25", "amount_usd": 920.83, "note": "Period 2 — BOS export 30 Nov 2026"},
         ],
     },
 
@@ -972,7 +981,9 @@ FCN_POSITIONS = [
             {"ticker": "BLK", "name": "BlackRock Inc",  "initial": 1055.96,  "ki_pct": 70, "strike_pct": 75, "ac_pct": 95, "currency": "USD"},
             {"ticker": "BX",  "name": "Blackstone Inc", "initial": 110.45,   "ki_pct": 70, "strike_pct": 75, "ac_pct": 95, "currency": "USD"},
         ],
-        "coupons_received": [],
+        "coupons_received": [
+            {"date": "2026-11-25", "amount_usd": 1008.30, "note": "Period 1 — BOS export 30 Nov 2026"},
+        ],
     },
     {
         "id": "asml_mrvl_tsm",
