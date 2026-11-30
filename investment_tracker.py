@@ -114,6 +114,7 @@ SWISSQUOTE_TRADES = [
     {"date": "17 Nov 26", "description": "Buy CSI/CITIC Healthcare FCN (JNJ/LLY/TMO) @ par (+$257.50 costs) XS3536160487 — transferred to BOS custody", "cost_usd": -100_257.50},
     {"date": "18 Nov 26", "description": "Buy CSI/CITIC US Index FCN (DIA/QQQ/SPY) @ par XS3536146148 — transferred to BOS custody (settles ~25 Nov; exact commission pending next statement)", "cost_usd": -125_000.00},
     {"date": "27 Nov 26", "description": "Buy 29 GLD @ $333.22 (+$40.75 comm) — ref 1222179100", "cost_usd": -9_704.13},
+    {"date": "27 Nov 26", "description": "Buy CSI/CITIC US Index FCN #3 (DIA/QQQ/SPY) @ par XS3536113486 — transferred to BOS custody (settles ~4 Dec; exact commission pending)", "cost_usd": -100_000.00},
 ]
 # Equities / ETFs held in Swissquote (same shape as DIRECT_HOLDINGS; yfinance prices live).
 SWISSQUOTE_HOLDINGS = [
@@ -1049,6 +1050,26 @@ FCN_POSITIONS = [
             {"ticker": "DIA", "name": "SPDR Dow Jones Industrial ETF", "initial": 505.60,  "ki_pct": 80, "strike_pct": 85, "ac_pct": 95, "currency": "USD"},
             {"ticker": "QQQ", "name": "Invesco QQQ Trust",             "initial": 661.03,  "ki_pct": 80, "strike_pct": 85, "ac_pct": 95, "currency": "USD"},
             {"ticker": "SPY", "name": "SPDR S&P 500 ETF Trust",        "initial": 733.35,  "ki_pct": 80, "strike_pct": 85, "ac_pct": 95, "currency": "USD"},
+        ],
+        "coupons_received": [],
+    },
+
+    {
+        "id": "dia_qqq_spy_csi_2",
+        "name": "US Index Worst-of FCN #3 (DIA/QQQ/SPY)",
+        "issuer": "CSI Financial Products / CITIC Securities grtr (ISIN: XS3536113486, A-/BBB+)",
+        "notional_usd": 100_000,
+        "coupon_monthly_pct": 0.8517,       # 10.22% p.a. ÷ 12 (coupon barrier 0% — unconditional)
+        "coupon_annual_pct": 10.22,
+        "issue_date": "2026-12-04",
+        "maturity_date": "2027-12-20",      # Maturity (Final Valuation 13-Dec-2027)
+        "first_autocall_date": "2027-03-11",  # COUPON-SCHEDULE ANCHOR (first coupon 11-Jan-2027); true first autocall KO Obs 1 = 11-Jun-2027
+        "autocall_freq": "Autocall (KO) from Observation 1 (11-Jun-2027) monthly through 13-Dec-2027; coupon periods Jan–May 2027 are NON-CALL. KO at 98% of initial.",
+        "ki_type": "American — Knock-in at 75% of initial (monitored during term). If KI occurs AND worst-of < 85% strike at Final Valuation → physical delivery; Put Strike at 85%.",
+        "underlyings": [
+            {"ticker": "DIA", "name": "SPDR Dow Jones Industrial ETF", "initial": 506.66,  "ki_pct": 75, "strike_pct": 85, "ac_pct": 98, "currency": "USD"},
+            {"ticker": "QQQ", "name": "Invesco QQQ Trust",             "initial": 645.48,  "ki_pct": 75, "strike_pct": 85, "ac_pct": 98, "currency": "USD"},
+            {"ticker": "SPY", "name": "SPDR S&P 500 ETF Trust",        "initial": 725.86,  "ki_pct": 75, "strike_pct": 85, "ac_pct": 98, "currency": "USD"},
         ],
         "coupons_received": [],
     },
