@@ -86,8 +86,8 @@ TOTAL_CASH_DEPOSITED = sum(t["amount_usd"] for t in CASH_TRANSFERS)  # $2,079,91
 DASHBOARD_USER     = "alpa"
 DASHBOARD_PASSWORD = "invest2026"
 
-CASH_BALANCE_BOS    = 211_325.00
-CASH_BALANCE_DATE   = "1 Sep 2026"    # Re-baselined to BOS app USD current-account balance (reconciled vs 15 Jul–1 Sep export)
+CASH_BALANCE_BOS    = -84_852.62
+CASH_BALANCE_DATE   = "30 Nov 2026"   # Re-baselined to BOS Portfolio Statement 30 Nov 2026: Cash/MMF $5,903.91 − Overdraft $90,756.53 = net -$84,852.62. TRADES_SINCE cleared.
 # This is the bank's authoritative "balance including pending payables" as of 1 Sep 2026.
 # It ALREADY includes the two pending Barclays FCN settlements:
 #   − $100,000 GOOGL/AMZN/AVGO FCN (value date 08 Sep 2026)
@@ -114,7 +114,8 @@ SWISSQUOTE_TRADES = [
     {"date": "17 Nov 26", "description": "Buy CSI/CITIC Healthcare FCN (JNJ/LLY/TMO) @ par (+$257.50 costs) XS3536160487 — transferred to BOS custody", "cost_usd": -100_257.50},
     {"date": "18 Nov 26", "description": "Buy CSI/CITIC US Index FCN (DIA/QQQ/SPY) @ par XS3536146148 — transferred to BOS custody (settles ~25 Nov; exact commission pending next statement)", "cost_usd": -125_000.00},
     {"date": "27 Nov 26", "description": "Buy 29 GLD @ $333.22 (+$40.75 comm) — ref 1222179100", "cost_usd": -9_704.13},
-    {"date": "27 Nov 26", "description": "Buy CSI/CITIC US Index FCN #3 (DIA/QQQ/SPY) @ par XS3536113486 — transferred to BOS custody (settles ~4 Dec; exact commission pending)", "cost_usd": -100_000.00},
+    {"date": "27 Nov 26", "description": "Buy CSI/CITIC US Index FCN #3 (DIA/QQQ/SPY) @ par XS3536113486 (held in Swissquote)", "cost_usd": -100_000.00},
+    {"date": "30 Nov 26", "description": "Reconciliation to Swissquote statement 30 Nov (CSI-note commissions)", "cost_usd": -579.38},
 ]
 # Equities / ETFs held in Swissquote (same shape as DIRECT_HOLDINGS; yfinance prices live).
 SWISSQUOTE_HOLDINGS = [
@@ -153,111 +154,9 @@ SWISSQUOTE_HOLDINGS = [
 # New trades / deposits since the last BOS statement.
 # cost_usd: positive = cash in (deposit/dividend), negative = cash out (purchase).
 TRADES_SINCE_STATEMENT = [
-    # Re-baselined to $211,325.00 as of 1 Sep 2026. Full USD current-account movement list from
-    # BOS export (Sub AssetClass "Current Accounts") 2 Sep–25 Sep 2026 -> cash = -$201,687.06 (OVERDRAWN).
-    {"date": "08 Sep 26", "description": "GS European Banks FCN #1 — final Period 3 coupon", "cost_usd": +1_114.17},
-    {"date": "08 Sep 26", "description": "Nomura Semiconductor FCN coupon — Period 3", "cost_usd": +1_543.30},
-    {"date": "08 Sep 26", "description": "MS DRAM FCN coupon — Period 1", "cost_usd": +1_839.20},
-    {"date": "08 Sep 26", "description": "JPM Eaton/Vertiv FCN purchase (XS3434031780)", "cost_usd": -100_000.00},
-    {"date": "08 Sep 26", "description": "OCBC Palo Alto/CrowdStrike FCN purchase (XS3490319905)", "cost_usd": -100_000.00},
-    {"date": "08 Sep 26", "description": "Super Micro Computer (SMCI) — 135 sh", "cost_usd": -5_556.80},
-    {"date": "08 Sep 26", "description": "GS European Banks FCN #1 autocall — par redemption", "cost_usd": +100_000.00},
-    {"date": "09 Sep 26", "description": "Man Global InvGrade Opps Fund dividend — Sep", "cost_usd": +466.40},
-    {"date": "09 Sep 26", "description": "Man Dynamic Income Fund dividend — Sep", "cost_usd": +784.40},
-    {"date": "09 Sep 26", "description": "GS Europe Banks FCN #2 purchase (XS3453960984)", "cost_usd": -100_000.00},
-    {"date": "10 Sep 26", "description": "Microsoft (MSFT) cash dividend", "cost_usd": +41.40},
-    {"date": "10 Sep 26", "description": "Eli Lilly (LLY) cash dividend", "cost_usd": +47.23},
-    {"date": "10 Sep 26", "description": "BNP Gold Miners FCN coupon — Period 1", "cost_usd": +931.67},
-    {"date": "11 Sep 26", "description": "HSBC Aerospace FCN coupon — Period 2", "cost_usd": +1_021.67},
-    {"date": "14 Sep 26", "description": "Alphabet (GOOGL) cash dividend", "cost_usd": +8.62},
-    {"date": "14 Sep 26", "description": "JPM AAPL/TSLA FCN coupon — Period 1", "cost_usd": +1_042.50},
-    {"date": "14 Sep 26", "description": "QQQ accumulator delivery — 9 sh", "cost_usd": -5_165.79},
-    {"date": "18 Sep 26", "description": "HSBC Industrials FCN coupon — Period 3", "cost_usd": +1_014.17},
-    {"date": "18 Sep 26", "description": "Nomura AMZN/ORCL FCN coupon — Period 2", "cost_usd": +1_721.25},
-    {"date": "18 Sep 26", "description": "SCB Banks FCN coupon — Period 3", "cost_usd": +1_791.60},
-    {"date": "21 Sep 26", "description": "MS Asia ETF FCN coupon — Period 3", "cost_usd": +1_938.75},
-    {"date": "21 Sep 26", "description": "BNP Power Utilities FCN (CEG/VST) purchase (XS3502401105)", "cost_usd": -100_000.00},
-    {"date": "23 Sep 26", "description": "Barclays Corning (GLW) FCN coupon — Period 1", "cost_usd": +1_437.50},
-    {"date": "24 Sep 26", "description": "OCBC TMO/JNJ/LLY FCN coupon — Period 2", "cost_usd": +976.70},
-    {"date": "24 Sep 26", "description": "Citi Memory FCN (SK Hynix/SanDisk) purchase (XS3446114244)", "cost_usd": -100_000.00},
-    {"date": "25 Sep 26", "description": "Inward SWIFT deposit", "cost_usd": +79_990.00},
-    {"date": "25 Sep 26", "description": "Barclays China Tech FCN (Alibaba/Tencent/BYD) purchase (XS3213039608)", "cost_usd": -100_000.00},
-    {"date": "25 Sep 26", "description": "GS India Banks FCN (HDFC/ICICI) purchase (XS3503818133) — $200k notional", "cost_usd": -200_000.00},
-    {"date": "28 Sep 26", "description": "QQQ accumulator delivery — 10 sh @ strike $573.977", "cost_usd": -5_739.77},
-    {"date": "28 Sep 26", "description": "Meta Platforms (META) cash dividend — 77 sh", "cost_usd": +28.30},
-    {"date": "28 Sep 26", "description": "Inward SWIFT deposit (FT26271JGTG1)", "cost_usd": +129_990.00},
-    {"date": "28 Sep 26", "description": "Inward SWIFT deposit (FT26271PR0Y5)", "cost_usd": +130_000.00},
-    {"date": "30 Sep 26", "description": "HSBC US Tech FCN (META/GOOGL/NVDA) coupon — Period 4", "cost_usd": +1_083.33},
-    {"date": "30 Sep 26", "description": "Current-account interest credit (value 1 Oct)", "cost_usd": +283.46},
-    {"date": "01 Oct 26", "description": "Correction of credit interest", "cost_usd": +0.09},
-    {"date": "02 Oct 26", "description": "Inward SWIFT deposit (FT26275DGG5B)", "cost_usd": +79_990.00},
-    {"date": "05 Oct 26", "description": "QQQ accumulator delivery — 4 sh @ strike $573.9775", "cost_usd": -2_295.91},
-    {"date": "07 Oct 26", "description": "Semiconductor FCN (INTC/TSM/ASML) AUTOCALL — par redemption (DIARSC2628086557)", "cost_usd": +100_000.00},
-    {"date": "07 Oct 26", "description": "Semiconductor FCN final coupon — Period 4 (DIARSC2627474090)", "cost_usd": +1_543.30},
-    {"date": "07 Oct 26", "description": "Roundhill DRAM FCN coupon — Period 2 (DIARSC2627420660)", "cost_usd": +1_839.20},
-    {"date": "07 Oct 26", "description": "Gold Miners FCN coupon — Period 2 (DIARSC2627443090)", "cost_usd": +931.67},
-    {"date": "08 Oct 26", "description": "OCBC Financials FCN (Citi/BlackRock/Blackstone) purchase (XS3523713942)", "cost_usd": -100_000.00},
-    {"date": "12 Oct 26", "description": "GS Semiconductor FCN #2 (ASML/MRVL/TSM) purchase (XS3503484415)", "cost_usd": -100_000.00},
-    {"date": "13 Oct 26", "description": "GOOGL Accu #3 KO delivery — 10 sh @ strike $275.8665 (SYACDC2626800017)", "cost_usd": -2_758.67},
-    {"date": "09 Oct 26", "description": "Man Global InvGrade Opps Fund distribution — Oct", "cost_usd": +545.60},
-    {"date": "09 Oct 26", "description": "Man Dynamic Income Fund distribution — Oct", "cost_usd": +917.60},
-    {"date": "13 Oct 26", "description": "GOOGL/AMZN/AVGO FCN coupon — Period 1 (DIARSC2628084080)", "cost_usd": +981.70},
-    {"date": "14 Oct 26", "description": "Aerospace FCN coupon — Period 3 (DIARSC2628105279)", "cost_usd": +1_021.67},
-    {"date": "14 Oct 26", "description": "UBER/SPOT/NFLX FCN coupon — Period 1 (DIARSC2628146212)", "cost_usd": +1_010.00},
-    {"date": "14 Oct 26", "description": "AAPL/TSLA FCN coupon — Period 2 (DIARSC2628582990)", "cost_usd": +1_042.50},
-    {"date": "22 Oct 26", "description": "TMO/JNJ/LLY FCN AUTOCALL — par redemption (pending BOS advice)", "cost_usd": +100_000.00},
-    {"date": "22 Oct 26", "description": "TMO/JNJ/LLY FCN final coupon — Period 3 (DIARSC2629340400, 26 Oct)", "cost_usd": +976.70},
-    {"date": "08 Oct 26", "description": "GOOGL Accu #3 delivery — 10 sh @ strike $275.8665 (period 1, SCTRSC2628220951)", "cost_usd": -2_758.67},
-    {"date": "23 Oct 26", "description": "GLD accumulator delivery — 20 sh @ strike $355.1815 (SCTRSC2629999084)", "cost_usd": -7_103.63},
-    {"date": "20 Oct 26", "description": "Banks FCN (GS/JPM/MS) coupon — Period 4 (DIARSC2628712186)", "cost_usd": +1_791.60},
-    {"date": "20 Oct 26", "description": "AMZN/ORCL FCN coupon — Period 3 (DIARSC2628790543)", "cost_usd": +1_721.25},
-    {"date": "20 Oct 26", "description": "Industrials FCN (HON/SU/SIE) coupon — Period 4 (DIARSC2628873394)", "cost_usd": +1_014.17},
-    {"date": "21 Oct 26", "description": "Asia ETF FCN coupon — Period 4 (DIARSC2629290902)", "cost_usd": +1_938.75},
-    {"date": "22 Oct 26", "description": "Corning (GLW) FCN coupon — Period 2 (DIARSC2629209710)", "cost_usd": +1_437.50},
-    {"date": "26 Oct 26", "description": "Palo Alto/CrowdStrike FCN coupon — Period 1 (DIARSC2629312947)", "cost_usd": +957.50},
-    {"date": "26 Oct 26", "description": "Eaton/Vertiv FCN coupon — Period 1 (DIARSC2629360382)", "cost_usd": +971.67},
-    {"date": "27 Oct 26", "description": "GS Europe Banks #2 FCN coupon — Period 1 (DIARSC2629480499)", "cost_usd": +920.83},
-    {"date": "09 Nov 26", "description": "Gold Miners FCN (AAL/NEM/B) AUTOCALL — par redemption (DIARSC2631370379)", "cost_usd": +100_000.00},
-    {"date": "09 Nov 26", "description": "Gold Miners FCN final coupon — Period 3 (pending BOS advice)", "cost_usd": +931.67},
-    {"date": "09 Nov 26", "description": "HDB Accumulator KO delivery — 580 sh @ strike $20.4617 (SYACDC2629200026)", "cost_usd": -11_867.79},
-    {"date": "30 Oct 26", "description": "HDB accumulator delivery — 200 sh @ strike $20.4617 (period 1, SCTRSC2630614475)", "cost_usd": -4_092.34},
-    {"date": "30 Oct 26", "description": "AVGO accumulator delivery — 10 sh @ strike $276.485 (SCTRSC2630648070)", "cost_usd": -2_764.85},
-    {"date": "06 Nov 26", "description": "GLD accumulator delivery — 20 sh @ strike $355.1815 (period 2, SCTRSC2631319908)", "cost_usd": -7_103.63},
-    {"date": "06 Nov 26", "description": "GOOGL Accu #4 delivery — 10 sh @ strike $267.0078 (SCTRSC2631387326)", "cost_usd": -2_670.08},
-    {"date": "30 Oct 26", "description": "US Tech FCN (META/GOOGL/NVDA) coupon — Period 5 (DIARSC2630122520)", "cost_usd": +1_083.33},
-    {"date": "30 Oct 26", "description": "SPY shares cash dividend (DIARSC2626485020)", "cost_usd": +46.28},
-    {"date": "30 Oct 26", "description": "Current-account interest credit", "cost_usd": +128.60},
-    {"date": "30 Oct 26", "description": "Current-account interest/fee debit", "cost_usd": -111.33},
-    {"date": "02 Nov 26", "description": "Current-account interest credit", "cost_usd": +0.39},
-    {"date": "05 Nov 26", "description": "Roundhill DRAM FCN coupon — Period 3 (DIARSC2630316014)", "cost_usd": +1_839.20},
-    {"date": "09 Nov 26", "description": "Power Utilities FCN (CEG/VST) coupon — Period 1 (DIARSC2630731438)", "cost_usd": +975.00},
-    {"date": "13 Nov 26", "description": "AAPL/TSLA FCN AUTOCALL — par redemption (MCAL XS3407131419)", "cost_usd": +100_000.00},
-    {"date": "13 Nov 26", "description": "AAPL/TSLA FCN final coupon — Period 3 (pending BOS advice)", "cost_usd": +1_042.50},
-    {"date": "11 Nov 26", "description": "MS GOOGL/META Note purchase (XS3557952259)", "cost_usd": -100_000.00},
-    # NOTE: CSI/CITIC Healthcare FCN (JNJ/LLY/TMO, XS3536160487) was PURCHASED THROUGH SWISSQUOTE
-    # (see SWISSQUOTE_TRADES) and transferred into BOS custody — so it is NOT funded from BOS cash.
-    # The note position is kept in FCN_POSITIONS (held for portfolio 1000400774-1); no BOS cash entry.
-    {"date": "16 Nov 26", "description": "HSBC Gold Miners FCN #2 (Anglo/Newmont/Barrick) purchase (XS3495027552)", "cost_usd": -100_000.00},
-    # NOTE: CSI/CITIC US Index FCN (DIA/QQQ/SPY, XS3536146148) was PURCHASED THROUGH SWISSQUOTE
-    # (see SWISSQUOTE_TRADES), transferred into BOS custody — NOT funded from BOS cash. No BOS cash entry.
-    {"date": "12 Nov 26", "description": "China Tech FCN (Alibaba/Tencent/BYD) coupon — Period 1 (DIARSC...)", "cost_usd": +959.20},
-    {"date": "12 Nov 26", "description": "GS India Banks FCN (HDFC/ICICI) coupon — Period 1", "cost_usd": +1_666.67},
-    {"date": "12 Nov 26", "description": "Aerospace FCN coupon — Period 4", "cost_usd": +1_021.67},
-    {"date": "12 Nov 26", "description": "Memory FCN (SanDisk/SK Hynix) coupon — Period 1", "cost_usd": +1_128.33},
-    {"date": "12 Nov 26", "description": "GOOGL/AMZN/AVGO FCN coupon — Period 2", "cost_usd": +981.70},
-    {"date": "12 Nov 26", "description": "UBER/SPOT/NFLX FCN coupon — Period 2", "cost_usd": +1_010.00},
-    {"date": "12 Nov 26", "description": "AVGO accumulator KO delivery — 29 sh @ strike $276.4853 (SYACDC2629200235)", "cost_usd": -8_018.07},
-    {"date": "18 Nov 26", "description": "Industrials FCN (HON/SU/SIE) coupon — Period 5", "cost_usd": +1_014.17},
-    {"date": "18 Nov 26", "description": "Banks FCN (GS/JPM/MS) coupon — Period 5", "cost_usd": +1_791.60},
-    {"date": "18 Nov 26", "description": "AMZN/ORCL FCN coupon — Period 4", "cost_usd": +1_721.25},
-    {"date": "19 Nov 26", "description": "Asia ETF FCN coupon — Period 5", "cost_usd": +1_938.75},
-    {"date": "20 Nov 26", "description": "GOOGL Accu #4 delivery — 11 sh @ strike $267.0078 (SCTRSC26327JW5M4)", "cost_usd": -2_937.09},
-    {"date": "20 Nov 26", "description": "GLD accumulator delivery — 32 sh @ strike $355.1815 (SCTRSC26327F2V4F)", "cost_usd": -11_365.81},
-    {"date": "24 Nov 26", "description": "Corning (GLW) FCN coupon — Period 3", "cost_usd": +1_437.50},
-    {"date": "25 Nov 26", "description": "Financials FCN (Citi/BlackRock/Blackstone) coupon — Period 1", "cost_usd": +1_008.30},
-    {"date": "25 Nov 26", "description": "Palo Alto/CrowdStrike FCN coupon — Period 2", "cost_usd": +957.50},
-    {"date": "25 Nov 26", "description": "Eaton/Vertiv FCN coupon — Period 2", "cost_usd": +971.67},
-    {"date": "25 Nov 26", "description": "GS Europe Banks #2 FCN coupon — Period 2", "cost_usd": +920.83},
+    # Cleared on 30 Nov 2026 re-baseline — all movements through 30 Nov are baked into CASH_BALANCE_BOS.
+    # Add only post-30-Nov movements here.
+
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
@@ -1007,6 +906,8 @@ FCN_POSITIONS = [
 
     {
         "id": "jnj_lly_tmo_csi",
+        "account": "swissquote",            # held in Swissquote (per SQ statement 30 Nov)
+        "mark_pct": 97.816,                 # bank indicative mark 30 Nov 2026 (SQ statement)
         "name": "Healthcare Worst-of FCN #2 (JNJ/LLY/TMO)",
         "issuer": "CSI Financial Products / CITIC Securities grtr (ISIN: XS3536160487, A-/BBB+)",
         "notional_usd": 100_000,
@@ -1047,6 +948,8 @@ FCN_POSITIONS = [
 
     {
         "id": "dia_qqq_spy_csi",
+        "account": "swissquote",            # held in Swissquote (per SQ statement 30 Nov)
+        "mark_pct": 98.779,                 # bank indicative mark 30 Nov 2026 (SQ statement)
         "name": "US Index Worst-of FCN #2 (DIA/QQQ/SPY)",
         "issuer": "CSI Financial Products / CITIC Securities grtr (ISIN: XS3536146148, A-/BBB+)",
         "notional_usd": 125_000,
@@ -1067,6 +970,8 @@ FCN_POSITIONS = [
 
     {
         "id": "dia_qqq_spy_csi_2",
+        "account": "swissquote",            # held in Swissquote (per SQ statement 30 Nov)
+        "mark_pct": 100.459,                # bank indicative mark 30 Nov 2026 (SQ statement)
         "name": "US Index Worst-of FCN #3 (DIA/QQQ/SPY)",
         "issuer": "CSI Financial Products / CITIC Securities grtr (ISIN: XS3536113486, A-/BBB+)",
         "notional_usd": 100_000,
@@ -2676,7 +2581,9 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
     now = datetime.now().strftime("%d %b %Y, %H:%M")
 
     # Live FCNs in the main section; autocalled/redeemed FCNs moved to a section at the very bottom
-    active_fcns     = [f for f in FCN_POSITIONS if not f.get("autocalled")]
+    # BOS FCN section excludes notes held in the Swissquote account (shown in the Swissquote section)
+    active_fcns     = [f for f in FCN_POSITIONS if not f.get("autocalled") and f.get("account") != "swissquote"]
+    sq_fcns         = [f for f in FCN_POSITIONS if not f.get("autocalled") and f.get("account") == "swissquote"]
     autocalled_fcns = [f for f in FCN_POSITIONS if f.get("autocalled")]
     fcn_cards            = "".join(fcn_card(f, prices) for f in active_fcns)
     autocalled_fcn_cards = "".join(fcn_card(f, prices) for f in autocalled_fcns)
@@ -2847,7 +2754,7 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
     # ── Portfolio value & P&L ───────────────────────────────────────────────────
     # FCNs & bonds: held at par (no secondary market price available)
     # Autocalled notes are excluded — their par has been redeemed to cash (in TRADES_SINCE_STATEMENT).
-    total_fcn_notional = sum((f.get("notional_usd") or 0) for f in FCN_POSITIONS if not f.get("autocalled"))
+    total_fcn_notional = sum((f.get("notional_usd") or 0) for f in FCN_POSITIONS if not f.get("autocalled") and f.get("account") != "swissquote")
     total_bond_usd = 0.0
     for b in BOND_POSITIONS:
         n   = b.get("notional", 0)
@@ -2946,7 +2853,9 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
         sq_hold_cost += sh * pp
         if cur: sq_hold_mkt += sh * cur
         else:   sq_hold_priceable = False
-    sq_total = sq_cash + sq_hold_mkt
+    # Swissquote-held FCNs (CSI notes), valued at the bank's indicative mark
+    sq_fcn_mkt = sum(f["notional_usd"] * f.get("mark_pct", 100) / 100 for f in sq_fcns)
+    sq_total = sq_cash + sq_hold_mkt + sq_fcn_mkt
     sq_pl = (sq_hold_mkt - sq_hold_cost) if (sq_hold_priceable and SWISSQUOTE_HOLDINGS) else None
 
     # ── Combined net worth (BOS + Swissquote) ────────────────────────────────────
@@ -2954,8 +2863,9 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
     combined_net_worth = bos_net_worth + sq_total
     sq_cash_clr = "#16a34a" if sq_cash >= 0 else "#dc2626"
 
-    # Swissquote section HTML
+    # Swissquote section HTML (equity holdings + any CSI notes held there)
     sq_holding_cards = "".join(holding_card(h, prices, prev_closes) for h in SWISSQUOTE_HOLDINGS)
+    sq_fcn_cards = "".join(fcn_card(f, prices) for f in sq_fcns)
     sq_holdings_block = (sq_holding_cards if SWISSQUOTE_HOLDINGS else
         '<div style="background:#fff;border-radius:12px;padding:20px 24px;color:#94a3b8;font-size:13px">'
         'No positions yet — cash only. Send Swissquote trade confirmations and they\'ll appear here.</div>')
@@ -2965,7 +2875,7 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
       <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em">Account value</div>
         <div style="font-size:24px;font-weight:700;margin-top:4px">${sq_total:,.0f}</div>
-        <div style="font-size:11px;color:#64748b;margin-top:3px">Cash + holdings</div></div>
+        <div style="font-size:11px;color:#64748b;margin-top:3px">Cash + holdings{f" + {len(sq_fcns)} FCN(s) ${sq_fcn_mkt:,.0f}" if sq_fcns else ""}</div></div>
       <div><div style="font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em">Available cash</div>
         <div style="font-size:24px;font-weight:700;margin-top:4px;color:{sq_cash_clr}">${sq_cash:,.0f}</div>
         <div style="font-size:11px;color:#64748b;margin-top:3px">{len(SWISSQUOTE_DEPOSITS)} deposit(s){f" · {len(SWISSQUOTE_TRADES)} trade(s)" if SWISSQUOTE_TRADES else ""}</div></div>
@@ -2974,7 +2884,8 @@ def build_html(prices, fcn_stats, alerts, live_mode=False, closes=None, prev_clo
         <div style="font-size:11px;color:#64748b;margin-top:3px">Unrealised on positions</div></div>
     </div>
   </div>
-  {sq_holdings_block}"""
+  {sq_holdings_block}
+  {('<div class="sec" style="font-size:13px;color:#64748b;margin-top:10px">Swissquote structured notes (CSI/CITIC) — at bank indicative mark</div>' + sq_fcn_cards) if sq_fcns else ""}"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
