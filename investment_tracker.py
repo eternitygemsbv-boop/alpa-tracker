@@ -1528,84 +1528,87 @@ MANUAL_PRICES = {
     # USD ETFs (15 Jul 2026 prices from BOS ad-hoc statement; SPY updated 5 Aug post-KO)
     "SPY":   728.08,    # close 04-Dec-2026 (was Aug 769.79; Dec-4 tech selloff)
     "QQQ":   654.41,    # close 04-Dec-2026 (was Oct 756.20; Dec-4 tech selloff)
-    "LLY":   1255.40,
-    "DIA":   500.25,    # no update in this statement
+    "LLY": 1424.07,    # close 04-Dec-2026
+    "DIA": 507.56,    # close 04-Dec-2026
     # US Tech
     "META":  625.70,    # close 04-Dec-2026 (was Aug 578.77)
     "GOOGL": 285.39,    # close 04-Dec-2026 (was Jul 348.83; Dec-4 AI selloff −2.2%). Jul seed falsely put it above the $337.05 Accu#4 KO.
     "NVDA":  138.81,    # close 04-Dec-2026 (was Nov 150.96; −7.8% on 10-Q delay)
-    "MSFT":  486.10,    # 15 Jul 2026
+    "MSFT": 450.0,    # close 04-Dec-2026
     # Semiconductors
-    "INTC":  107.04,    # no update in this statement
-    "TSM":   454.00,    # TSM initial 12 Oct 2026 (GS XS3503484415; yfinance fetches live)
-    "ASML":  1783.55,   # ASML initial 12 Oct 2026 (GS XS3503484415; yfinance fetches live)
-    "MRVL":  274.71,    # Marvell initial 12 Oct 2026 (yfinance fetches live)
+    "INTC": 58.51,    # close 04-Dec-2026
+    "TSM": 358.41,    # close 04-Dec-2026
+    "ASML": 1323.35,    # close 04-Dec-2026
+    "MRVL": 151.91,    # close 04-Dec-2026
     # Industrials (USD)
-    "HON":   205.88,    # no update in this statement
+    "HON": 232.74,    # close 04-Dec-2026
     # US Banks
-    "GS":    1001.29,   # no update in this statement
-    "JPM":   309.14,    # no update in this statement
-    "MS":    206.66,    # no update in this statement
+    "GS": 819.5,    # close 04-Dec-2026
+    "JPM": 317.85,    # close 04-Dec-2026
+    "MS": 169.9,    # close 04-Dec-2026
     # Asia ETFs
-    "EWY":   179.00,    # no update in this statement
-    "EWJ":   90.98,     # no update in this statement
-    "CQQQ":  54.00,     # no update in this statement
+    "EWY": 148.08,    # close 04-Dec-2026
+    "EWJ": 90.76,    # close 04-Dec-2026
+    "CQQQ": 36.71,    # close 04-Dec-2026
     # Direct ETF holdings (15 Jul 2026 from BOS statement)
     "GLD":   346.91,    # close 05-Dec-2026 (Google Finance). Was a stale 423.09 that falsely put GLD above its $403.18 KO barrier.
-    "OIH":   382.06,
-    "SHLD":  60.26,     # Global X Defense Tech ETF (BOS 15 Jul 2026)
-    "SMCI":  39.68,     # Super Micro Computer — trade price 08 Sep 2026 (yfinance fetches live)
+    "OIH": 360.64,    # close 04-Dec-2026
+    "SHLD": 63.37,    # close 04-Dec-2026
+    "SMCI": 24.53,    # close 04-Dec-2026
     # New FCN underlyings (JPM XS3434031780 ETN/VRT; OCBC XS3490319905 PANW/CRWD) — fallback = initial
-    "ETN":   423.68,    # Eaton Corp initial 08 Sep 2026
-    "VRT":   285.24,    # Vertiv Holdings initial 08 Sep 2026
-    "PANW":  327.95,    # Palo Alto Networks initial 08 Sep 2026
-    "CRWD":  210.00,    # CrowdStrike initial 08 Sep 2026
-    "CEG":   255.47,    # Constellation Energy initial 21 Sep 2026 (BNP XS3502401105; yfinance fetches live)
-    "VST":   142.00,    # Vistra Corp initial 21 Sep 2026 (yfinance fetches live)
+    "ETN": 342.78,    # close 04-Dec-2026
+    "VRT": 191.54,    # close 04-Dec-2026
+    "PANW": 466.61,    # close 04-Dec-2026
+    "CRWD": 267.31,    # close 04-Dec-2026
+    "CEG": 248.05,    # close 04-Dec-2026
+    "VST": 129.05,    # close 04-Dec-2026
     "HDB":    28.63,    # close 04-Dec-2026 (was Sep initial 23.27; yfinance fetches live)
-    "IBN":    27.94,    # ICICI Bank ADR initial 25 Sep 2026 (yfinance fetches live)
-    "C":     126.73,    # Citigroup initial 8 Oct 2026 (OCBC XS3523713942; yfinance fetches live)
-    "BLK":  1055.96,    # BlackRock initial 8 Oct 2026 (yfinance fetches live)
-    "BX":    110.45,    # Blackstone initial 8 Oct 2026 (yfinance fetches live)
+    "IBN": 37.42,    # close 04-Dec-2026
+    "C": 116.59,    # close 04-Dec-2026
+    "BLK": 1144.7,    # close 04-Dec-2026
+    "BX": 121.88,    # close 04-Dec-2026
     # New FCN underlyings (Citi XS3446114244; Barclays XS3213039608) — placeholders pending term sheets
-    "SKHY":  185.60,    # SK Hynix ADR initial 24 Sep 2026 (Citi XS3446114244)
-    "SNDK":  79.24,     # SanDisk post-split (8-for-1 ~20-Nov-2026) fallback; yfinance fetches live
-    "9988.HK": 107.70,  # Alibaba HK initial 25 Sep 2026 (Barclays XS3213039608)
-    "0700.HK": 434.20,  # Tencent HK initial 25 Sep 2026
-    "1211.HK": 77.50,   # BYD HK initial 25 Sep 2026
+    "SKHY": 132.32,    # close 04-Dec-2026
+    "SNDK": 102.46,    # close 04-Dec-2026
+    "9988.HK": 84.1,    # close 04-Dec-2026 (HKD)
+    "0700.HK": 334.4,    # close 04-Dec-2026 (HKD)
+    "1211.HK": 54.75,    # close 04-Dec-2026 (HKD)
     # Bond funds (Man Group) — updated from BOS ad-hoc statement 15 Jul 2026
     "IE00039W6MB8": 100.85,   # Man Dynamic Income — NAV USD (BOS 15 Jul 2026)
     "IE000KEXCUV1": 112.29,   # Man Global InvGrade Opps — NAV USD (BOS 15 Jul 2026)
     # European (local currency)
-    "HSBA.L":  1550.80,   # GBp — no update in this statement
-    "GLE.PA":  73.81,     # EUR — no update in this statement
-    "UBS":     55.16,     # USD (NYSE) — no update in this statement
-    "SU.PA":   261.50,    # EUR — no update in this statement
-    "SIE.DE":  279.10,    # EUR — no update in this statement
+    "HSBA.L": 1278.2,    # close 04-Dec-2026 (GBp)
+    "GLE.PA": 67.85,    # close 04-Dec-2026 (EUR)
+    "UBS": 44.39,    # close 04-Dec-2026
+    "SU.PA": 231.3,    # close 04-Dec-2026 (EUR)
+    "SIE.DE": 267.8,    # close 04-Dec-2026 (EUR)
     # Aerospace FCN underlyings (HSBC XS3377025971)
-    "AIR.PA":  193.28,    # EUR — Airbus SE initial price (no update)
-    "GE":      356.84,    # USD — General Electric initial price (no update)
-    "SAF.PA":  336.20,    # EUR — Safran SA initial price (no update)
+    "AIR.PA": 200.85,    # close 04-Dec-2026 (EUR)
+    "GE": 336.82,    # close 04-Dec-2026
+    "SAF.PA": 310.0,    # close 04-Dec-2026 (EUR)
     # OTC fund — updated from BOS ad-hoc statement 15 Jul 2026
     "IE00B433M743": 263.34,  # Polar Capital Global Technology Fund — NAV USD (BOS 15 Jul 2026)
     # Roundhill DRAM Memory ETF (MS FCN XS3427736569) — yfinance ticker "DRAM"; fallback = initial price
     "DRAM": 44.17,   # BATS; close 03-Dec-2026 (~19% below 54.29 initial). Was 54.29 = initial; that stale fallback == the 100% autocall level and false-fired the "likely autocalled" banner.
     # Gold Miners FCN underlyings (BNP XS3433078295) — fallback = initial price 22 Jul 2026
-    "AAL.L": 3524.00,   # GBp (pence) — Anglo American PLC (London); GBP 35.24 initial
-    "NEM":   94.65,     # USD — Newmont Corporation initial
-    "B":     37.29,     # USD — Barrick Mining Corp initial
+    "AAL.L": 3552.0,    # close 04-Dec-2026 (GBp)
+    "NEM": 114.43,    # close 04-Dec-2026
+    "B": 37.96,    # close 04-Dec-2026
     # AAPL/TSLA FCN underlyings (JPM XS3407131419) — fallback = initial price 27 Jul 2026
-    "AAPL":  335.00,    # USD — Apple Inc. initial
-    "TSLA":  312.73,    # USD — Tesla, Inc. initial
+    "AAPL": 345.87,    # close 04-Dec-2026
+    "TSLA": 410.65,    # close 04-Dec-2026
     # Corning FCN underlying (Barclays XS3457845785) — yfinance ticker "GLW"; fallback = initial price
-    "GLW":   152.96,    # USD — Corning Inc initial price 6 Aug 2026 (yfinance fetches GLW live)
+    "GLW": 112.93,    # close 04-Dec-2026
     # New Barclays FCN underlyings (XS3473397845 GOOGL/AMZN/AVGO, XS3478985388 UBER/SPOT/NFLX)
     # yfinance fetches these live; placeholders pending term sheets
     "AVGO":  317.18,    # close 04-Dec-2026 (was Oct 334.59; −7.8% pre-earnings Dec-9)
-    "AMZN":  262.73,    # Amazon initial 25 Aug 2026 (fallback; yfinance fetches live)
-    "UBER":  81.56,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
-    "SPOT":  550.00,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
-    "NFLX":  81.84,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
+    "AMZN": 254.52,    # close 04-Dec-2026
+    "UBER": 64.56,    # close 04-Dec-2026
+    "SPOT": 630.52,    # close 04-Dec-2026
+    "NFLX": 57.98,    # close 04-Dec-2026
+    "ORCL": 97.52,    # close 04-Dec-2026 (added)
+    "TMO": 705.92,    # close 04-Dec-2026 (added)
+    "JNJ": 268.29,    # close 04-Dec-2026 (added)
 }
 MANUAL_PRICES_DATE = "2026-12-04"  # live-valued US names refreshed to Dec-4 closes; some FCN-underlying/bond-NAV seeds are older
 
