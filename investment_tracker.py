@@ -1551,7 +1551,7 @@ MANUAL_PRICES = {
     "EWJ":   90.98,     # no update in this statement
     "CQQQ":  54.00,     # no update in this statement
     # Direct ETF holdings (15 Jul 2026 from BOS statement)
-    "GLD":   423.09,    # 23 Aug 2026 (was 372.35 on 15 Jul; gold rallied)
+    "GLD":   346.91,    # close 05-Dec-2026 (Google Finance). Was a stale 423.09 that falsely put GLD above its $403.18 KO barrier.
     "OIH":   382.06,
     "SHLD":  60.26,     # Global X Defense Tech ETF (BOS 15 Jul 2026)
     "SMCI":  39.68,     # Super Micro Computer — trade price 08 Sep 2026 (yfinance fetches live)
@@ -1589,7 +1589,7 @@ MANUAL_PRICES = {
     # OTC fund — updated from BOS ad-hoc statement 15 Jul 2026
     "IE00B433M743": 263.34,  # Polar Capital Global Technology Fund — NAV USD (BOS 15 Jul 2026)
     # Roundhill DRAM Memory ETF (MS FCN XS3427736569) — yfinance ticker "DRAM"; fallback = initial price
-    "DRAM": 54.29,   # Bats Z-exchange; initial price 20 Jul 2026 (fallback if live fetch fails)
+    "DRAM": 44.17,   # BATS; close 03-Dec-2026 (~19% below 54.29 initial). Was 54.29 = initial; that stale fallback == the 100% autocall level and false-fired the "likely autocalled" banner.
     # Gold Miners FCN underlyings (BNP XS3433078295) — fallback = initial price 22 Jul 2026
     "AAL.L": 3524.00,   # GBp (pence) — Anglo American PLC (London); GBP 35.24 initial
     "NEM":   94.65,     # USD — Newmont Corporation initial
@@ -1657,6 +1657,43 @@ def _fetch_man_fund_navs() -> dict:
 
     return navs
 
+def _is_us_ticker(t: str) -> bool:
+    """US-listed name Stooq can quote as '<ticker>.us' — plain alphabetic, no exchange suffix."""
+    return bool(t) and t.isalpha() and "." not in t
+
+def _fetch_stooq(tickers: list) -> dict:
+    """Fallback price source for US-listed tickers via Stooq's keyless CSV quote feed.
+    Works from datacenter IPs (e.g. Render) where Yahoo/yfinance is rate-limited/blocked.
+    Returns {TICKER: last_close}. Foreign/ISIN tickers are skipped (left to yfinance/manual)."""
+    us = [t for t in tickers if _is_us_ticker(t)]
+    out = {}
+    if not us:
+        return out
+    import urllib.request, csv, io
+    syms = ",".join(f"{t.lower()}.us" for t in us)
+    url  = f"https://stooq.com/q/l/?s={syms}&f=sd2t2c&h&e=csv"
+    hdrs = {"User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                           "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")}
+    try:
+        req = urllib.request.Request(url, headers=hdrs)
+        with urllib.request.urlopen(req, timeout=12) as r:
+            text = r.read().decode("utf-8", "replace")
+        for row in csv.DictReader(io.StringIO(text)):
+            sym = (row.get("Symbol") or "").upper()
+            if sym.endswith(".US"):
+                sym = sym[:-3]
+            c = row.get("Close")
+            if sym and c and c not in ("N/D", "", None):
+                try:
+                    out[sym] = round(float(c), 4)
+                except ValueError:
+                    pass
+        if out:
+            print(f"  📡 Stooq filled {len(out)} US ticker(s): {', '.join(sorted(out))}")
+    except Exception as e:
+        print(f"  ⚠ Stooq fallback failed: {e}")
+    return out
+
 def fetch_prices(tickers: list) -> tuple:
     """Returns (prices, prev_closes) dicts.
     prev_closes maps ticker → previous session's closing price (for intraday % change)."""
@@ -1684,6 +1721,13 @@ def fetch_prices(tickers: list) -> tuple:
                 prev_closes[t] = round(float(pc), 4)
         except Exception as e:
             print(f"  ⚠ {t}: {e}")
+    # Fallback: fill any US tickers yfinance couldn't return (Yahoo blocks cloud/datacenter
+    # IPs like Render, so on the server yfinance often comes back empty). Stooq works there.
+    missing = [t for t in tickers if t not in prices and _is_us_ticker(t)]
+    if missing:
+        for sym, px in _fetch_stooq(missing).items():
+            if sym not in prices:
+                prices[sym] = px
     return prices, prev_closes
 
 def _nyse_is_closed():
@@ -1727,6 +1771,15 @@ def fetch_close_prices(tickers: list):
                 print(f"  📅 {t} close: ${closes[t]} ({dates[t]}) [mkt {'closed' if mkt_closed else 'open'}]")
         except Exception as e:
             print(f"  ⚠ close price {t}: {e}")
+    # Fallback for cloud hosts where Yahoo is blocked: Stooq's quoted Close is the last
+    # confirmed daily close — exactly what KO checks need. Only fills US tickers yf missed.
+    missing = [t for t in tickers if t not in closes and _is_us_ticker(t)]
+    if missing:
+        today_iso = today.isoformat()
+        for sym, px in _fetch_stooq(missing).items():
+            if sym not in closes:
+                closes[sym] = px
+                dates[sym]  = today_iso
     return closes, dates
 
 # ── Double-up day logging ──────────────────────────────────────────────────────
