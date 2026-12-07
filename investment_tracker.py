@@ -155,8 +155,13 @@ SWISSQUOTE_HOLDINGS = [
 # cost_usd: positive = cash in (deposit/dividend), negative = cash out (purchase).
 TRADES_SINCE_STATEMENT = [
     # Cleared on 30 Nov 2026 re-baseline — all movements through 30 Nov are baked into CASH_BALANCE_BOS.
-    # Add only post-30-Nov movements here.
-
+    # Post-30-Nov movements (from BOS All-Transactions export dated 07 Dec 2026):
+    {"date": "01 Dec 26", "description": "Coupon — GS FCN ASML/TSM/MRVL Period 1 (DIARSC2632965761)", "cost_usd":    923.33},
+    {"date": "01 Dec 26", "description": "NVDA accumulator delivery 18 sh @ $112.9961 (SCTRSC26336DB47M)", "cost_usd": -2_033.93},
+    {"date": "02 Dec 26", "description": "Coupon — HSBC FCN META/GOOGL (DIARSC2633022968)", "cost_usd":  1_083.33},
+    {"date": "04 Dec 26", "description": "GOOGL accumulator #4 delivery 9 sh @ $267.0078 (SCTRSC26341CY8JC)", "cost_usd": -2_403.07},
+    {"date": "04 Dec 26", "description": "GLD accumulator delivery 36 sh @ $355.1814 (SCTRSC26341BNC3H)", "cost_usd": -12_786.53},
+    {"date": "01 Dec 26", "description": "Overdraft interest (value 01 Dec)", "cost_usd":     -96.17},
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
@@ -289,6 +294,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-01", "amount_usd": 1083.33, "note": "Period 3 — BOS transactions 1 Sep 2026"},
             {"date": "2026-09-30", "amount_usd": 1083.33, "note": "Period 4 — BOS app 30 Sep 2026 (note still live, not autocalled)"},
             {"date": "2026-10-30", "amount_usd": 1083.33, "note": "Period 5 (DIARSC2630122520 — BOS export 11 Nov 2026)"},
+            {"date": "2026-12-02", "amount_usd": 1083.33, "note": "Period 6 (DIARSC2633022968 — BOS export 7 Dec 2026)"},
         ],
     },
 
@@ -490,7 +496,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-08-26", "amount_usd": 976.70, "note": "Period 1 — BOS transactions 26 Aug 2026"},
             {"date": "2026-09-24", "amount_usd": 976.70, "note": "Period 2 — BOS export 25 Sep 2026"},
-            {"date": "2026-10-22", "amount_usd": 976.70, "note": "Period 3 FINAL coupon on autocall (VD3 — pending BOS redemption advice)"},
+            {"date": "2026-10-26", "amount_usd": 976.70, "note": "Period 3 FINAL coupon on autocall (DIARSC2629340400 — confirmed BOS export 7 Dec 2026)"},
         ],
     },
 
@@ -581,7 +587,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-09-10", "amount_usd": 931.67, "note": "Period 1 — BOS export 19 Sep 2026"},
             {"date": "2026-10-07", "amount_usd": 931.67, "note": "Period 2 (DIARSC2627443090 — BOS export 8 Oct 2026)"},
-            {"date": "2026-11-05", "amount_usd": 931.67, "note": "Period 3 FINAL coupon on autocall (pending BOS advice)"},
+            {"date": "2026-11-09", "amount_usd": 931.67, "note": "Period 3 FINAL coupon on autocall (DIARSC2630748252 — confirmed BOS export 7 Dec 2026)"},
         ],
     },
 
@@ -613,7 +619,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-09-14", "amount_usd": 1042.50, "note": "Period 1 — BOS export 19 Sep 2026"},
             {"date": "2026-10-14", "amount_usd": 1042.50, "note": "Period 2 (DIARSC2628582990 — BOS export 16 Oct 2026)"},
-            {"date": "2026-11-10", "amount_usd": 1042.50, "note": "Period 3 FINAL coupon on autocall (pending BOS advice)"},
+            {"date": "2026-11-13", "amount_usd": 1042.50, "note": "Period 3 FINAL coupon on autocall (DIARSC2631000078 — confirmed BOS export 7 Dec 2026)"},
         ],
     },
     {
@@ -901,7 +907,9 @@ FCN_POSITIONS = [
             {"ticker": "MRVL", "name": "Marvell Technology",       "initial": 274.71,  "ki_pct": 50, "strike_pct": 55, "ac_pct": 95, "currency": "USD"},
             {"ticker": "TSM",  "name": "Taiwan Semiconductor (ADR)","initial": 454.00,  "ki_pct": 50, "strike_pct": 55, "ac_pct": 95, "currency": "USD"},
         ],
-        "coupons_received": [],
+        "coupons_received": [
+            {"date": "2026-12-01", "amount_usd": 923.33, "note": "Period 1 (DIARSC2632965761 — BOS export 7 Dec 2026)"},
+        ],
     },
 
     {
