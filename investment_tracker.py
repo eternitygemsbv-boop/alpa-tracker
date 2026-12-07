@@ -1526,14 +1526,14 @@ ACCUMULATOR_POSITIONS = [
 
 MANUAL_PRICES = {
     # USD ETFs (15 Jul 2026 prices from BOS ad-hoc statement; SPY updated 5 Aug post-KO)
-    "SPY":   769.79,    # 5 Aug 2026 close (accumulator KO'd 4 Aug at $771.33)
-    "QQQ":   756.20,    # QQQ close 5 Oct 2026 (KO day); yfinance fetches live
+    "SPY":   728.08,    # close 04-Dec-2026 (was Aug 769.79; Dec-4 tech selloff)
+    "QQQ":   654.41,    # close 04-Dec-2026 (was Oct 756.20; Dec-4 tech selloff)
     "LLY":   1255.40,
     "DIA":   500.25,    # no update in this statement
     # US Tech
-    "META":  578.77,    # 26 Aug 2026 close (META Accu #2 KO day)
-    "GOOGL": 348.83,    # 15 Jul 2026
-    "NVDA":  150.96,    # NVIDIA close 18 Nov 2026 (yfinance fetches live)
+    "META":  625.70,    # close 04-Dec-2026 (was Aug 578.77)
+    "GOOGL": 285.39,    # close 04-Dec-2026 (was Jul 348.83; Dec-4 AI selloff −2.2%). Jul seed falsely put it above the $337.05 Accu#4 KO.
+    "NVDA":  138.81,    # close 04-Dec-2026 (was Nov 150.96; −7.8% on 10-Q delay)
     "MSFT":  486.10,    # 15 Jul 2026
     # Semiconductors
     "INTC":  107.04,    # no update in this statement
@@ -1562,7 +1562,7 @@ MANUAL_PRICES = {
     "CRWD":  210.00,    # CrowdStrike initial 08 Sep 2026
     "CEG":   255.47,    # Constellation Energy initial 21 Sep 2026 (BNP XS3502401105; yfinance fetches live)
     "VST":   142.00,    # Vistra Corp initial 21 Sep 2026 (yfinance fetches live)
-    "HDB":    23.27,    # HDFC Bank ADR initial 25 Sep 2026 (GS XS3503818133; yfinance fetches live)
+    "HDB":    28.63,    # close 04-Dec-2026 (was Sep initial 23.27; yfinance fetches live)
     "IBN":    27.94,    # ICICI Bank ADR initial 25 Sep 2026 (yfinance fetches live)
     "C":     126.73,    # Citigroup initial 8 Oct 2026 (OCBC XS3523713942; yfinance fetches live)
     "BLK":  1055.96,    # BlackRock initial 8 Oct 2026 (yfinance fetches live)
@@ -1601,13 +1601,13 @@ MANUAL_PRICES = {
     "GLW":   152.96,    # USD — Corning Inc initial price 6 Aug 2026 (yfinance fetches GLW live)
     # New Barclays FCN underlyings (XS3473397845 GOOGL/AMZN/AVGO, XS3478985388 UBER/SPOT/NFLX)
     # yfinance fetches these live; placeholders pending term sheets
-    "AVGO":  334.59,    # Broadcom close 19 Oct 2026 (yfinance fetches live)
+    "AVGO":  317.18,    # close 04-Dec-2026 (was Oct 334.59; −7.8% pre-earnings Dec-9)
     "AMZN":  262.73,    # Amazon initial 25 Aug 2026 (fallback; yfinance fetches live)
     "UBER":  81.56,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
     "SPOT":  550.00,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
     "NFLX":  81.84,   # initial 26 Aug 2026 (Barclays XS3478985388; yfinance live)
 }
-MANUAL_PRICES_DATE = "2026-07-15"
+MANUAL_PRICES_DATE = "2026-12-04"  # live-valued US names refreshed to Dec-4 closes; some FCN-underlying/bond-NAV seeds are older
 
 # ═════════════════════════════════════════════════════════════════════════════
 #  PRICE FETCHING
