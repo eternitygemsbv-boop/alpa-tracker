@@ -116,6 +116,7 @@ SWISSQUOTE_TRADES = [
     {"date": "27 Nov 26", "description": "Buy 29 GLD @ $333.22 (+$40.75 comm) — ref 1222179100", "cost_usd": -9_704.13},
     {"date": "27 Nov 26", "description": "Buy CSI/CITIC US Index FCN #3 (DIA/QQQ/SPY) @ par XS3536113486 (held in Swissquote)", "cost_usd": -100_000.00},
     {"date": "30 Nov 26", "description": "Reconciliation to Swissquote statement 30 Nov (CSI-note commissions)", "cost_usd": -579.38},
+    {"date": "15 Dec 26", "description": "Buy 48 ORCL @ $101.58 (+$33.56 comm) — ref 1234231421 (value 16 Dec)", "cost_usd": -4_909.40},
 ]
 # Equities / ETFs held in Swissquote (same shape as DIRECT_HOLDINGS; yfinance prices live).
 SWISSQUOTE_HOLDINGS = [
@@ -148,6 +149,16 @@ SWISSQUOTE_HOLDINGS = [
         "purchase_price": 334.6252,  # $9,704.13 total (incl $40.75 commission) / 29 sh
         "currency": "USD",
         "note": "Bought 27 Nov 2026 @ $333.22 + $40.75 commission (Swissquote ref 1222179100)",
+    },
+    {
+        "id": "sq_orcl",
+        "name": "Oracle Corporation",
+        "ticker": "ORCL",
+        "isin": "US68389X1054",
+        "shares": 48,
+        "purchase_price": 102.2792,  # $4,909.40 total (incl $33.56 commission) / 48 sh
+        "currency": "USD",
+        "note": "Bought 15 Dec 2026 @ $101.58 + $33.56 commission (Swissquote ref 1234231421)",
     },
 ]
 
