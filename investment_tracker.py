@@ -441,7 +441,7 @@ FCN_POSITIONS = [
         "autocall_freq": "Monthly (17th)",
         "ki_type": "European — checked ONLY at maturity (17 Jun 2027)",
         "underlyings": [
-            {"ticker": "EWY",  "name": "iShares MSCI South Korea ETF", "initial": 214.14, "ki_pct": 55, "strike_pct": 65, "ac_pct": 95},
+            {"ticker": "EWY",  "name": "iShares MSCI South Korea ETF", "initial": 197.938, "ki_pct": 55, "strike_pct": 65, "ac_pct": 95},  # adj for EWY special-cash CA ex-15-Dec-2026 (factor 0.9243390; was 214.14). Adj levels: strike 128.66 / trigger 188.04 / KI 108.87
             {"ticker": "EWJ",  "name": "iShares MSCI Japan ETF",        "initial": 94.25,  "ki_pct": 55, "strike_pct": 65, "ac_pct": 95},
             {"ticker": "CQQQ", "name": "Invesco China Technology ETF",   "initial": 53.82,  "ki_pct": 55, "strike_pct": 65, "ac_pct": 95},
         ],
@@ -1566,7 +1566,7 @@ MANUAL_PRICES = {
     "JPM": 317.85,    # close 04-Dec-2026
     "MS": 169.9,    # close 04-Dec-2026
     # Asia ETFs
-    "EWY": 148.08,    # close 04-Dec-2026
+    "EWY": 129.57,    # post-ex basis (special-cash CA ex-15-Dec; $140.17 NAV 14-Dec × 0.9243390). Stooq/yfinance fetch live post-ex price
     "EWJ": 90.76,    # close 04-Dec-2026
     "CQQQ": 36.71,    # close 04-Dec-2026
     # Direct ETF holdings (15 Jul 2026 from BOS statement)
