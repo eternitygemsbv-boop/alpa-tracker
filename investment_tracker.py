@@ -86,8 +86,8 @@ TOTAL_CASH_DEPOSITED = sum(t["amount_usd"] for t in CASH_TRANSFERS)  # $2,079,91
 DASHBOARD_USER     = "alpa"
 DASHBOARD_PASSWORD = "invest2026"
 
-CASH_BALANCE_BOS    = -84_852.62
-CASH_BALANCE_DATE   = "30 Nov 2026"   # Re-baselined to BOS Portfolio Statement 30 Nov 2026: Cash/MMF $5,903.91 − Overdraft $90,756.53 = net -$84,852.62. TRADES_SINCE cleared.
+CASH_BALANCE_BOS    = -98_138.00
+CASH_BALANCE_DATE   = "25 Dec 2026"   # Re-baselined to BOS app 25 Dec 2026: Cash balance $5,806 − Liabilities/overdraft $103,944 = net -$98,138. All Dec activity absorbed; TRADES_SINCE cleared.
 # This is the bank's authoritative "balance including pending payables" as of 1 Sep 2026.
 # It ALREADY includes the two pending Barclays FCN settlements:
 #   − $100,000 GOOGL/AMZN/AVGO FCN (value date 08 Sep 2026)
@@ -165,18 +165,9 @@ SWISSQUOTE_HOLDINGS = [
 # New trades / deposits since the last BOS statement.
 # cost_usd: positive = cash in (deposit/dividend), negative = cash out (purchase).
 TRADES_SINCE_STATEMENT = [
-    # Cleared on 30 Nov 2026 re-baseline — all movements through 30 Nov are baked into CASH_BALANCE_BOS.
-    # Complete post-30-Nov movements (from BOS All-Transactions export dated 25 Dec 2026):
-    {"date": "Dec 2026", "description": "FCN coupons received (18 coupons, 01–24 Dec)", "cost_usd":  22_429.17},
-    {"date": "Dec 2026", "description": "Fund/equity dividends (09–23 Dec)", "cost_usd":   1_958.79},
-    {"date": "01 Dec 26", "description": "Overdraft interest (value 01 Dec)", "cost_usd":     -96.17},
-    {"date": "01 Dec 26", "description": "HSBC Gold Miners FCN #2 purchase settle (AAL/NEM/B, value 01 Dec, XS3495027552)", "cost_usd": -100_000.00},
-    {"date": "01 Dec 26", "description": "NVDA accumulator delivery 18 sh @ $112.9961", "cost_usd": -2_033.93},
-    {"date": "04 Dec 26", "description": "GOOGL accumulator #4 delivery 9 sh @ $267.0078", "cost_usd": -2_403.07},
-    {"date": "04 Dec 26", "description": "GLD accumulator delivery 36 sh @ $355.1814", "cost_usd": -12_786.53},
-    {"date": "15 Dec 26", "description": "NVDA accumulator delivery 20 sh @ $112.9961", "cost_usd": -2_259.92},
-    {"date": "18 Dec 26", "description": "GOOGL accumulator #4 delivery 13 sh @ $267.0078", "cost_usd": -3_471.10},
-    {"date": "18 Dec 26", "description": "GLD accumulator delivery 40 sh @ $355.1815", "cost_usd": -14_207.26},
+    # Cleared on 25 Dec 2026 re-baseline — all December activity (coupons, dividends, accumulator
+    # deliveries, FCN settlement, interest) is baked into the BOS app figure in CASH_BALANCE_BOS.
+    # Add only movements AFTER 25 Dec 2026 here.
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
