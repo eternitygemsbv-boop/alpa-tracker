@@ -166,13 +166,17 @@ SWISSQUOTE_HOLDINGS = [
 # cost_usd: positive = cash in (deposit/dividend), negative = cash out (purchase).
 TRADES_SINCE_STATEMENT = [
     # Cleared on 30 Nov 2026 re-baseline — all movements through 30 Nov are baked into CASH_BALANCE_BOS.
-    # Post-30-Nov movements (from BOS All-Transactions export dated 07 Dec 2026):
-    {"date": "01 Dec 26", "description": "Coupon — GS FCN ASML/TSM/MRVL Period 1 (DIARSC2632965761)", "cost_usd":    923.33},
-    {"date": "01 Dec 26", "description": "NVDA accumulator delivery 18 sh @ $112.9961 (SCTRSC26336DB47M)", "cost_usd": -2_033.93},
-    {"date": "02 Dec 26", "description": "Coupon — HSBC FCN META/GOOGL (DIARSC2633022968)", "cost_usd":  1_083.33},
-    {"date": "04 Dec 26", "description": "GOOGL accumulator #4 delivery 9 sh @ $267.0078 (SCTRSC26341CY8JC)", "cost_usd": -2_403.07},
-    {"date": "04 Dec 26", "description": "GLD accumulator delivery 36 sh @ $355.1814 (SCTRSC26341BNC3H)", "cost_usd": -12_786.53},
+    # Complete post-30-Nov movements (from BOS All-Transactions export dated 25 Dec 2026):
+    {"date": "Dec 2026", "description": "FCN coupons received (18 coupons, 01–24 Dec)", "cost_usd":  22_429.17},
+    {"date": "Dec 2026", "description": "Fund/equity dividends (09–23 Dec)", "cost_usd":   1_958.79},
     {"date": "01 Dec 26", "description": "Overdraft interest (value 01 Dec)", "cost_usd":     -96.17},
+    {"date": "01 Dec 26", "description": "HSBC Gold Miners FCN #2 purchase settle (AAL/NEM/B, value 01 Dec, XS3495027552)", "cost_usd": -100_000.00},
+    {"date": "01 Dec 26", "description": "NVDA accumulator delivery 18 sh @ $112.9961", "cost_usd": -2_033.93},
+    {"date": "04 Dec 26", "description": "GOOGL accumulator #4 delivery 9 sh @ $267.0078", "cost_usd": -2_403.07},
+    {"date": "04 Dec 26", "description": "GLD accumulator delivery 36 sh @ $355.1814", "cost_usd": -12_786.53},
+    {"date": "15 Dec 26", "description": "NVDA accumulator delivery 20 sh @ $112.9961", "cost_usd": -2_259.92},
+    {"date": "18 Dec 26", "description": "GOOGL accumulator #4 delivery 13 sh @ $267.0078", "cost_usd": -3_471.10},
+    {"date": "18 Dec 26", "description": "GLD accumulator delivery 40 sh @ $355.1815", "cost_usd": -14_207.26},
 ]
 CASH_SINCE_STATEMENT = sum(t["cost_usd"] for t in TRADES_SINCE_STATEMENT)
 
@@ -396,6 +400,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-18", "amount_usd": 1014.17, "note": "Period 3 — BOS export 25 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1014.17, "note": "Period 4 (DIARSC2628873394 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-18", "amount_usd": 1014.17, "note": "Period 5 — BOS export 23 Nov 2026"},
+            {"date": "2026-12-18", "amount_usd": 1014.17, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -424,6 +429,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-18", "amount_usd": 1791.60, "note": "Period 3 — BOS export 19 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1791.60, "note": "Period 4 (DIARSC2628712186 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-18", "amount_usd": 1791.60, "note": "Period 5 — BOS export 23 Nov 2026"},
+            {"date": "2026-12-18", "amount_usd": 1791.6, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -451,6 +457,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-21", "amount_usd": 1938.75, "note": "Period 3 — BOS export 25 Sep 2026"},
             {"date": "2026-10-21", "amount_usd": 1938.75, "note": "Period 4 (DIARSC2629290902 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-19", "amount_usd": 1938.75, "note": "Period 5 — BOS export 23 Nov 2026"},
+            {"date": "2026-12-21", "amount_usd": 1938.75, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -477,6 +484,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-11", "amount_usd": 1021.67, "note": "Period 2 — BOS export 19 Sep 2026"},
             {"date": "2026-10-14", "amount_usd": 1021.67, "note": "Period 3 (DIARSC2628105279 — BOS export 16 Oct 2026)"},
             {"date": "2026-11-12", "amount_usd": 1021.67, "note": "Period 4 — BOS export 13 Nov 2026"},
+            {"date": "2026-12-11", "amount_usd": 1021.67, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -537,6 +545,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-18", "amount_usd": 1721.25, "note": "Period 2 — BOS export 19 Sep 2026"},
             {"date": "2026-10-20", "amount_usd": 1721.25, "note": "Period 3 (DIARSC2628790543 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-18", "amount_usd": 1721.25, "note": "Period 4 — BOS export 23 Nov 2026"},
+            {"date": "2026-12-18", "amount_usd": 1721.25, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -565,6 +574,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-08", "amount_usd": 1839.20, "note": "Period 1 (DIARSC2624526609 — BOS export 9 Sep 2026)"},
             {"date": "2026-10-07", "amount_usd": 1839.20, "note": "Period 2 (DIARSC2627420660 — BOS export 8 Oct 2026)"},
             {"date": "2026-11-05", "amount_usd": 1839.20, "note": "Period 3 (DIARSC2630316014 — BOS export 11 Nov 2026)"},
+            {"date": "2026-12-07", "amount_usd": 1839.2, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -682,6 +692,7 @@ FCN_POSITIONS = [
             {"date": "2026-09-23", "amount_usd": 1437.50, "note": "Period 1 — BOS export 25 Sep 2026"},
             {"date": "2026-10-22", "amount_usd": 1437.50, "note": "Period 2 (DIARSC2629209710 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-24", "amount_usd": 1437.50, "note": "Period 3 — BOS export 30 Nov 2026"},
+            {"date": "2026-12-23", "amount_usd": 1437.5, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -712,6 +723,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-10-13", "amount_usd": 981.70, "note": "Period 1 (DIARSC2628084080 — BOS export 16 Oct 2026)"},
             {"date": "2026-11-12", "amount_usd": 981.70, "note": "Period 2 — BOS export 13 Nov 2026"},
+            {"date": "2026-12-10", "amount_usd": 981.7, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -742,6 +754,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-10-14", "amount_usd": 1010.00, "note": "Period 1 (DIARSC2628146212 — BOS export 16 Oct 2026)"},
             {"date": "2026-11-12", "amount_usd": 1010.00, "note": "Period 2 — BOS export 13 Nov 2026"},
+            {"date": "2026-12-11", "amount_usd": 1010.0, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -770,6 +783,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-10-26", "amount_usd": 971.67, "note": "Period 1 (DIARSC2629360382 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-25", "amount_usd": 971.67, "note": "Period 2 — BOS export 30 Nov 2026"},
+            {"date": "2026-12-24", "amount_usd": 971.67, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -800,6 +814,7 @@ FCN_POSITIONS = [
         "coupons_received": [
             {"date": "2026-10-26", "amount_usd": 957.50, "note": "Period 1 (DIARSC2629312947 — BOS export 28 Oct 2026)"},
             {"date": "2026-11-25", "amount_usd": 957.50, "note": "Period 2 — BOS export 30 Nov 2026"},
+            {"date": "2026-12-24", "amount_usd": 957.5, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -858,6 +873,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-11-09", "amount_usd": 975.00, "note": "Period 1 (DIARSC2630731438 — BOS export 11 Nov 2026)"},
+            {"date": "2026-12-09", "amount_usd": 975.0, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
     {
@@ -878,6 +894,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-11-12", "amount_usd": 1666.67, "note": "Period 1 — BOS export 13 Nov 2026 (confirms 10% p.a. on $200k)"},
+            {"date": "2026-12-11", "amount_usd": 1666.67, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
     {
@@ -899,6 +916,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-11-25", "amount_usd": 1008.30, "note": "Period 1 — BOS export 30 Nov 2026"},
+            {"date": "2026-12-24", "amount_usd": 1008.3, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
     {
@@ -1033,6 +1051,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-11-12", "amount_usd": 1128.33, "note": "Period 1 — BOS export 13 Nov 2026"},
+            {"date": "2026-12-10", "amount_usd": 1128.33, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 
@@ -1062,6 +1081,7 @@ FCN_POSITIONS = [
         ],
         "coupons_received": [
             {"date": "2026-11-12", "amount_usd": 959.20, "note": "Period 1 — BOS export 13 Nov 2026"},
+            {"date": "2026-12-11", "amount_usd": 959.2, "note": "Dec coupon (BOS export 25 Dec 2026)"},
         ],
     },
 ]
